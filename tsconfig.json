@@ -1,8 +1,18 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "noEmit": true
+    "rootDir": ".",
+    "outDir": "dist",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
   },
-  "include": ["packages/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"],
-  "exclude": ["**/dist", "node_modules"]
+  "include": [
+    "index.ts",
+    "blob-proxy.ts",
+    "types.ts",
+    "validate.ts",
+    "node.ts"
+  ],
+  "exclude": ["dist", "test", "node_modules"]
 }
