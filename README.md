@@ -55,13 +55,13 @@ not read request bodies.
 
 ## Options
 
-| Option                | Default                                                          | Notes |
-| --------------------- | ---------------------------------------------------------------- | ----- |
-| `pds`                 | **required**                                                     | Trusted PDS URL. No private-IP checks apply. |
-| `allowedContentTypes` | PNG, JPEG, WEBP, GIF                                             | SVG is opt-in. See warning below. |
-| `maxBlobBytes`        | `10 * 1024 * 1024`                                               | Caps both the `Content-Length` check and the streamed byte count. |
-| `requestTimeoutMs`    | `15_000`                                                         | Upstream fetch timeout, before response headers. Stream time is not bounded. |
-| `cacheControl`        | `"private, max-age=3600"`                                        | Set to `"no-store"` for sensitive media. |
+| Option                | Default                   | Notes                                                                        |
+| --------------------- | ------------------------- | ---------------------------------------------------------------------------- |
+| `pds`                 | **required**              | Trusted PDS URL. No private-IP checks apply.                                 |
+| `allowedContentTypes` | PNG, JPEG, WEBP, GIF      | SVG is opt-in. See warning below.                                            |
+| `maxBlobBytes`        | `10 * 1024 * 1024`        | Caps both the `Content-Length` check and the streamed byte count.            |
+| `requestTimeoutMs`    | `15_000`                  | Upstream fetch timeout, before response headers. Stream time is not bounded. |
+| `cacheControl`        | `"private, max-age=3600"` | Set to `"no-store"` for sensitive media.                                     |
 
 ## Status codes
 
@@ -87,9 +87,10 @@ Render a placeholder on `<img>` error.
 - **SVG is excluded from the default allowlist.** SVG can contain inline
   scripts; served from your own origin it becomes a stored-XSS vector.
   Opt in only if you serve media from a separate origin.
-- **Operator trusts `pds`.** v0.1 does no SSRF checks on the configured
-  URL — a Docker-internal `pds:3000` is intentional. Dynamic `resolvePds`
-  mode (v0.2) will add strict guards for attacker-influenced URLs.
+- **Operator trusts `pds`.** No SSRF checks are applied to the configured
+  URL — a Docker-internal `pds:3000` is intentional. Dynamic PDS
+  resolution for federated use will add strict guards for attacker-
+  influenced URLs (planned).
 
 ## Dependencies
 
@@ -98,8 +99,3 @@ Render a placeholder on `<img>` error.
 
 Reinventing either for a smaller dep tree is false economy; both show up
 transitively in every AT Protocol app anyway.
-
-## Design
-
-See [docs/design.md](docs/design.md) for the full rationale, v0.2/v0.3
-roadmap, and open questions.
