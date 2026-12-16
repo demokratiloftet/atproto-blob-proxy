@@ -15,8 +15,8 @@ importers:
         specifier: 0.5.7
         version: 0.5.7
       multiformats:
-        specifier: 13.3.1
-        version: 13.3.1
+        specifier: 14.0.5
+        version: 14.0.5
     devDependencies:
       '@types/node':
         specifier: 24.19.1
@@ -157,8 +157,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  multiformats@13.3.1:
-    resolution: {integrity: sha512-QxowxTNwJ3r5RMctoGA5p13w5RbRT2QDkoM+yFlqfLiioBp78nhDjnRLvmSBI9+KAqN4VdgOVWM9c0CHd86m3g==}
+  multiformats@14.0.5:
+    resolution: {integrity: sha512-vbIm83F2yZ1pWJGS0yl0ysracIvv56LtbrIyiIQHoLdYDJOMoLfVFsXhh9DUH4SFdkdkFhucyWniihsNzVEjkQ==}
 
   prettier@3.10.1:
     resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
@@ -246,7 +246,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  multiformats@13.3.1: {}
+  multiformats@14.0.5: {}
 
   prettier@3.10.1: {}
 
