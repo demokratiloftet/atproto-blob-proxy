@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rewriteRelativeImportExtensions": false,
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "index.ts",
+    "blob-proxy.ts",
+    "types.ts",
+    "validate.ts",
+    "node.ts",
+    "test/**/*.ts"
+  ],
+  "exclude": ["dist", "node_modules"]
+}
