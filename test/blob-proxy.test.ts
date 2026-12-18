@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createBlobProxy } from "../index.ts";
+import { createBlobProxy } from "../src/index.ts";
 
 const DID = "did:plc:ww7c2thztanlp7wazqrmutam";
 const CID = "bafkreibtmlrj7i2fxasvpaffbyruxammhoby65jirrduja2cysqynfv73u";

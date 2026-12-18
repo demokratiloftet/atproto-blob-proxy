@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseDid, parseCid } from "../validate.ts";
+import { parseDid, parseCid } from "../src/validate.ts";
 
 test("parseDid accepts valid did:plc and did:web", () => {
   assert.equal(

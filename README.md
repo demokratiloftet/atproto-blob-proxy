@@ -92,6 +92,28 @@ Render a placeholder on `<img>` error.
   resolution for federated use will add strict guards for attacker-
   influenced URLs (planned).
 
+## Operator responsibilities
+
+The proxy bounds the upstream fetch until headers arrive, but **does not
+bound stream time**. A slow client or a slow upstream can hold a connection
+open indefinitely. Mitigate at the reverse proxy / platform layer:
+
+- **Caddy:** no additional config — Caddy enforces a default idle timeout.
+- **nginx:** set `proxy_read_timeout` and `send_timeout` (e.g. `60s`) in
+  front of the app process.
+- **Direct `node:http`:** set `server.requestTimeout` and
+  `server.headersTimeout`.
+
+Blobs are immutable by CID, so the `cacheControl` default
+(`private, max-age=3600`) is safe to extend to `public, immutable, max-age=31536000`
+behind a CDN if you prefer. Browser caches honour `private` without further
+work. There is no cache invalidation to orchestrate — a new upload gets a
+new CID.
+
+Monitor the `console.warn` line that fires when a content type is rejected:
+a spike indicates either a client probing CIDs or an upstream uploading
+unexpected types. The proxy itself emits no other logs.
+
 ## Dependencies
 
 - `@atproto/did` — canonical DID parser

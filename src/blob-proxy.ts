@@ -76,7 +76,13 @@ export function createBlobProxy(options: BlobProxyOptions): BlobProxyHandler {
       .trim()
       .toLowerCase();
     if (!allowed.has(contentType)) {
-      return jsonError(415, `Content type not allowed: ${contentType}`);
+      // Do not echo the rejected contentType — that leaks metadata about
+      // what the user has stored (e.g. "has a PDF") to any client that
+      // probes a CID. Log server-side for operator debugging.
+      console.warn(
+        `blob-proxy: rejected content type ${JSON.stringify(contentType)}`,
+      );
+      return jsonError(415, "Content type not allowed");
     }
 
     const contentLength = parseContentLength(
