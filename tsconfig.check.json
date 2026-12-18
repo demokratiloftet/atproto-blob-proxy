@@ -5,13 +5,6 @@
     "rewriteRelativeImportExtensions": false,
     "allowImportingTsExtensions": true
   },
-  "include": [
-    "index.ts",
-    "blob-proxy.ts",
-    "types.ts",
-    "validate.ts",
-    "node.ts",
-    "test/**/*.ts"
-  ],
+  "include": ["src/**/*.ts", "test/**/*.ts"],
   "exclude": ["dist", "node_modules"]
 }
