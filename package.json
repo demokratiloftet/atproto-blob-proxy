@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@atproto/did": "0.5.7",
-    "multiformats": "13.3.1"
+    "multiformats": "14.0.7"
   },
   "devDependencies": {
     "@types/node": "24.19.1",
